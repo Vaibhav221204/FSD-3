@@ -1,0 +1,119 @@
+/* ===== Reset and Base Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Smooth scrolling */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+}
+
+/* ===== Navbar Styles ===== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 0.5rem 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.logo {
+    color: white;
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 1.5rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem;
+    transition: background 0.3s, color 0.3s;
+}
+
+.nav-links a:hover {
+    background: white;
+    color: black;
+    border-radius: 4px;
+}
+
+/* ===== Hamburger Menu (Mobile) ===== */
+.hamburger {
+    display: none;
+    font-size: 1.8rem;
+    color: white;
+    cursor: pointer;
+}
+
+#menu-toggle {
+    display: none;
+}
+
+/* ===== Sections ===== */
+.section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.hero {
+    background: linear-gradient(to right, #0072ff, #00c6ff);
+    color: white;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ===== Footer ===== */
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+/* ===== Media Queries for Mobile ===== */
+@media (max-width: 768px) {
+    .nav-links {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: rgba(0, 0, 0, 0.95);
+        width: 100%;
+        height: 0;
+        overflow: hidden;
+        flex-direction: column;
+        text-align: center;
+        transition: height 0.3s ease;
+    }
+
+    .nav-links li {
+        margin: 1rem 0;
+    }
+
+    #menu-toggle:checked + .hamburger + .nav-links {
+        height: calc(100vh - 60px);
+    }
+
+    .hamburger {
+        display: block;
+    }
+}
